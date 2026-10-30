@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Mail, Lock, Eye, EyeOff, ArrowRight, Wallet, TrendingUp, Shield, Users, Cross, Info } from 'lucide-react';
 import { FcGoogle } from 'react-icons/fc';
 import { useAuth } from '../../contexts/AuthContext';
+import { LEGAL_URLS } from '../../constants/legalUrls';
 
 interface LoginProps {
   onLogin: (email: string, password: string) => void;
@@ -239,6 +240,30 @@ const Login: React.FC<LoginProps> = ({ onLogin, onSwitchToRegister, loading }) =
                   </span>
                 </div>
               </div>
+
+              <p className="text-xs text-center text-slate-500 dark:text-slate-400 font-medium leading-relaxed mb-3">
+                {t('login.googleLegalPrefix')}
+                <a
+                  href={LEGAL_URLS.terms}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline text-brand-ink"
+                >
+                  {t('login.termsOfUse')}
+                </a>
+                {' '}
+                {t('login.and')}
+                {' '}
+                <a
+                  href={LEGAL_URLS.privacy}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline text-brand-ink"
+                >
+                  {t('login.privacyPolicy')}
+                </a>
+                {t('login.googleLegalSuffix')}
+              </p>
 
               <button
                 type="button"

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Mail, Lock, Eye, EyeOff, User, ArrowRight, Wallet, Check } from 'lucide-react';
+import { LEGAL_URLS } from '../../constants/legalUrls';
 
 interface RegisterProps {
   onRegister: (name: string, email: string, password: string) => void;
@@ -305,7 +306,26 @@ const Register: React.FC<RegisterProps> = ({ onRegister, onSwitchToLogin, loadin
                     className="mt-1 rounded border-slate-300 text-brand-ink focus:ring-brand-ink" 
                   />
                     <span className="text-sm text-slate-600 dark:text-slate-400 font-medium leading-relaxed">
-                    {t('register.termsCheckboxLabel')}
+                    <a
+                      href={LEGAL_URLS.terms}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline text-brand-ink"
+                    >
+                      {t('register.termsOfUse')}
+                    </a>
+                    {' '}
+                    {t('register.and')}
+                    {' '}
+                    <a
+                      href={LEGAL_URLS.privacy}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline text-brand-ink"
+                    >
+                      {t('register.privacyPolicy')}
+                    </a>
+                    {t('register.termsCheckboxSuffix')}
                   </span>
                 </label>
                 {errors.terms && <p className="text-red-500 text-sm mt-2 font-medium">{errors.terms}</p>}
