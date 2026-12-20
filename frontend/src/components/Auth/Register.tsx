@@ -22,6 +22,7 @@ const Register: React.FC<RegisterProps> = ({ onRegister, onSwitchToLogin, loadin
   const [errors, setErrors] = useState<{[key: string]: string}>({});
   const [formError, setFormError] = useState<string>('');
   const [acceptTerms, setAcceptTerms] = useState(false);
+  const [ageOk, setAgeOk] = useState(false);
 
   const validateForm = () => {
     const newErrors: {[key: string]: string} = {};
@@ -40,7 +41,7 @@ const Register: React.FC<RegisterProps> = ({ onRegister, onSwitchToLogin, loadin
     
     if (!formData.password) {
       newErrors.password = t('register.errors.passwordRequired');
-    } else if (formData.password.length < 6) {
+    } else if (formData.password.length < 8) {
       newErrors.password = t('register.errors.passwordMin');
     } else if (!/(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/.test(formData.password)) {
       newErrors.password = t('register.errors.passwordPattern');
@@ -55,6 +56,9 @@ const Register: React.FC<RegisterProps> = ({ onRegister, onSwitchToLogin, loadin
     if (!acceptTerms) {
       newErrors.terms = t('register.errors.termsRequired');
     }
+    if (!ageOk) {
+      newErrors.age = t('register.errors.ageRequired');
+    }
     
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
@@ -66,6 +70,10 @@ const Register: React.FC<RegisterProps> = ({ onRegister, onSwitchToLogin, loadin
     
     if (!acceptTerms) {
       setFormError(t('register.formAcceptTerms'));
+      return;
+    }
+    if (!ageOk) {
+      setFormError(t('register.formAcceptAge'));
       return;
     }
     
@@ -314,21 +322,39 @@ const Register: React.FC<RegisterProps> = ({ onRegister, onSwitchToLogin, loadin
                     >
                       {t('register.termsOfUse')}
                     </a>
-                    {' '}
-                    {t('register.and')}
-                    {' '}
-                    <a
-                      href={LEGAL_URLS.privacy}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="underline text-brand-ink"
-                    >
-                      {t('register.privacyPolicy')}
-                    </a>
                     {t('register.termsCheckboxSuffix')}
                   </span>
                 </label>
                 {errors.terms && <p className="text-red-500 text-sm mt-2 font-medium">{errors.terms}</p>}
+                <label className="mt-3 flex items-start space-x-3">
+                  <input
+                    type="checkbox"
+                    checked={ageOk}
+                    onChange={(e) => {
+                      setAgeOk(e.target.checked);
+                      if (errors.age) {
+                        setErrors(prev => ({ ...prev, age: '' }));
+                      }
+                    }}
+                    className="mt-1 rounded border-slate-300 text-brand-ink focus:ring-brand-ink"
+                  />
+                  <span className="text-sm text-slate-600 dark:text-slate-400 font-medium leading-relaxed">
+                    {t('register.ageConfirm')}
+                  </span>
+                </label>
+                {errors.age && <p className="text-red-500 text-sm mt-2 font-medium">{errors.age}</p>}
+                <p className="mt-3 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                  {t('register.privacyNoticePrefix')}
+                  <a
+                    href={LEGAL_URLS.privacy}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline text-brand-ink"
+                  >
+                    {t('register.privacyPolicy')}
+                  </a>
+                  {t('register.privacyNoticeSuffix')}
+                </p>
               </div>
 
               <button

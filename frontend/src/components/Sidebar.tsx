@@ -162,11 +162,11 @@ const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab }) => {
         <div className="flex items-center space-x-3 p-3 rounded-xl bg-white/5 mb-3 ring-1 ring-white/5 min-w-0">
           <div
             className="flex h-10 w-10 min-w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-gold/20 bg-cover bg-center text-sm font-semibold text-gold-soft ring-1 ring-gold/35"
-            style={user?.avatar ? { backgroundImage: `url(${user.avatar})` } : undefined}
-            role={user?.avatar ? 'img' : undefined}
-            aria-label={user?.avatar ? user.name : undefined}
+            style={user?.avatar && !user.avatar.includes('ui-avatars.com') ? { backgroundImage: `url(${user.avatar})` } : undefined}
+            role={user?.avatar && !user.avatar.includes('ui-avatars.com') ? 'img' : undefined}
+            aria-label={user?.avatar && !user.avatar.includes('ui-avatars.com') ? user.name : undefined}
           >
-            {!user?.avatar && <User className="h-5 w-5 shrink-0" />}
+            {(!user?.avatar || user.avatar.includes('ui-avatars.com')) && <User className="h-5 w-5 shrink-0" />}
           </div>
           <div className="flex-1 min-w-0">
             <p className="text-sm font-semibold text-sidebar-foreground truncate">

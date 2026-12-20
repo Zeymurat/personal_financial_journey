@@ -1,0 +1,87 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return signedIn() && request.auth.uid == userId;
+    }
+
+    // Kurlar sunucu tarafından yazılır. İstemci yalnızca okur.
+    match /currencies/{currencyCode} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+
+    match /exchange_rates/{rateId} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+
+    match /users/{userId} {
+      allow read, create, update, delete: if isOwner(userId);
+
+      match /transactions/{transactionId} {
+        allow read, write: if isOwner(userId);
+      }
+      match /events/{eventId} {
+        allow read, write: if isOwner(userId);
+      }
+      match /notifications/{notificationId} {
+        allow read, delete: if isOwner(userId);
+      }
+      match /investments/{investmentId} {
+        allow read, write: if isOwner(userId);
+        match /transactions/{transactionId} {
+          allow read, write: if isOwner(userId);
+        }
+      }
+      match /quickTransactions/{quickTransactionId} {
+        allow read, write: if isOwner(userId);
+      }
+      match /quickInvestments/{quickInvestmentId} {
+        allow read, write: if isOwner(userId);
+      }
+      match /settings/{settingsId} {
+        allow read, write: if isOwner(userId);
+      }
+      match /debts/{debtId} {
+        allow read, write: if isOwner(userId);
+        match /schedule/{itemId} {
+          allow read, write: if isOwner(userId);
+        }
+      }
+      match /selectedCurrency/{currencyCode} {
+        allow read, write: if isOwner(userId);
+      }
+      match /selectedHisse/{hisseCode} {
+        allow read, write: if isOwner(userId);
+      }
+      match /selectedFund/{fundKey} {
+        allow read, write: if isOwner(userId);
+      }
+      match /followedCurrency/{currencyCode} {
+        allow read, write: if isOwner(userId);
+      }
+      match /followedHisse/{hisseCode} {
+        allow read, write: if isOwner(userId);
+      }
+      match /followedFund/{fundKey} {
+        allow read, write: if isOwner(userId);
+      }
+      match /quickConvert/{conversionId} {
+        allow read, write: if isOwner(userId);
+      }
+      match /aiLogs/{logId} {
+        allow read, write: if false;
+      }
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

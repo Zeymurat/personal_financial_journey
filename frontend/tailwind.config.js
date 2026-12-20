@@ -9,7 +9,7 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        sans: ['system-ui', 'sans-serif'],
       },
       borderRadius: {
         lg: 'var(--radius)',

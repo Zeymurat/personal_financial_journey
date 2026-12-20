@@ -55,6 +55,13 @@
     "description": "Gestiona tus datos",
     "export": "Exportar mis datos",
     "backup": "Respaldar cuenta",
-    "deleteAccount": "Eliminar cuenta"
+    "deleteAccount": "Eliminar cuenta",
+    "deleteHint": "Su cuenta y sus registros financieros se eliminarán de forma permanente.",
+    "deletePassword": "Su contraseña",
+    "deleteGoogleHint": "Google le pedirá que confirme su identidad.",
+    "deleteConfirm": "Eliminar permanentemente",
+    "deleting": "Eliminando…",
+    "deleteDone": "Cuenta eliminada",
+    "deleteFailed": "No se pudo eliminar la cuenta"
   }
 }

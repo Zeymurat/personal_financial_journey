@@ -275,6 +275,10 @@ export const authAPI = {
     clearStoredAuthTokens();
   },
 
+  async deleteAccount() {
+    return apiRequest('/auth/account/', { method: 'DELETE' });
+  },
+
   /** Firebase'den token'ı zorla yenile (test / manuel sync). */
   async syncAccessTokenFromFirebase(forceRefresh = false) {
     return await resolveAccessToken(forceRefresh);

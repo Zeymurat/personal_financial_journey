@@ -55,6 +55,13 @@
     "description": "Verilerinizi yönetin",
     "export": "Verilerimi Dışa Aktar",
     "backup": "Hesabı Yedekle",
-    "deleteAccount": "Hesabı Sil"
+    "deleteAccount": "Hesabı Sil",
+    "deleteHint": "Hesabınız ve finans kayıtlarınız kalıcı olarak silinir. Bu işlem geri alınamaz.",
+    "deletePassword": "Şifreniz",
+    "deleteGoogleHint": "Devam edince Google ile yeniden doğrulama istenir.",
+    "deleteConfirm": "Kalıcı olarak sil",
+    "deleting": "Siliniyor…",
+    "deleteDone": "Hesap silindi",
+    "deleteFailed": "Hesap silinemedi"
   }
 }

@@ -12,7 +12,9 @@ import {
   UserCredential,
   EmailAuthProvider,
   reauthenticateWithCredential,
-  updatePassword
+  reauthenticateWithPopup,
+  updatePassword,
+  deleteUser,
 } from 'firebase/auth';
 // Firestore için gerekli metodlar: doc, setDoc, getDoc
 import { doc, setDoc, getDoc } from 'firebase/firestore';
@@ -35,6 +37,11 @@ interface User {
   createdAt: string;
 }
 
+function safeAvatar(url?: string | null): string {
+  if (!url || url.includes('ui-avatars.com')) return '';
+  return url;
+}
+
 // AuthContext tipi
 interface AuthContextType {
   currentUser: User | null | undefined;
@@ -43,6 +50,7 @@ interface AuthContextType {
   logout: () => Promise<void>;
   signInWithGoogle: () => Promise<UserCredential>;
   changePassword: (currentPassword: string, newPassword: string) => Promise<void>;
+  deleteAccount: (password?: string) => Promise<void>;
   hasPasswordProvider: boolean;
   loading: boolean;
   authenticating: boolean; // Tracks if backend authentication is in progress
@@ -89,7 +97,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
     if (!userDocSnap.exists()) {
       // Eğer Firestore'da kullanıcı dokümanı yoksa, oluştur
       const displayName = initialName || firebaseUser.displayName || firebaseUser.email?.split('@')[0] || 'User';
-      const avatarUrl = firebaseUser.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(displayName)}&background=random`;
+      const avatarUrl = safeAvatar(firebaseUser.photoURL);
 
       await setDoc(userDocRef, {
         id: firebaseUser.uid,
@@ -104,12 +112,13 @@ export function AuthProvider({ children }: AuthProviderProps) {
   // Firebase Auth profilini ve yerel state'i aynı anda güncellemek için yardımcı fonksiyon
   const updateUserProfileAndState = async (firebaseUser: FirebaseUser, displayName?: string, photoURL?: string) => {
     const finalDisplayName = displayName || firebaseUser.displayName || firebaseUser.email?.split('@')[0] || 'User';
-    const finalPhotoURL = photoURL || firebaseUser.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(finalDisplayName)}&background=random`;
+    const finalPhotoURL = safeAvatar(photoURL || firebaseUser.photoURL);
 
-    if (firebaseUser.displayName !== finalDisplayName || firebaseUser.photoURL !== finalPhotoURL) {
+    const currentPhoto = safeAvatar(firebaseUser.photoURL);
+    if (firebaseUser.displayName !== finalDisplayName || currentPhoto !== finalPhotoURL) {
       await updateProfile(firebaseUser, {
         displayName: finalDisplayName,
-        photoURL: finalPhotoURL
+        photoURL: finalPhotoURL || null
       });
     }
 
@@ -224,6 +233,37 @@ export function AuthProvider({ children }: AuthProviderProps) {
     await updatePassword(firebaseUser, newPassword);
   };
 
+  const deleteAccount = async (password?: string): Promise<void> => {
+    const firebaseUser = auth.currentUser;
+    if (!firebaseUser) {
+      throw new Error('Oturum bulunamadı.');
+    }
+    const usesPassword = firebaseUser.providerData.some(
+      (p) => p.providerId === EmailAuthProvider.PROVIDER_ID
+    );
+    if (usesPassword) {
+      if (!firebaseUser.email || !password) {
+        throw new Error('Hesabı silmek için şifrenizi girin.');
+      }
+      await reauthenticateWithCredential(
+        firebaseUser,
+        EmailAuthProvider.credential(firebaseUser.email, password)
+      );
+    } else {
+      await reauthenticateWithPopup(firebaseUser, new GoogleAuthProvider());
+    }
+
+    await authAPI.deleteAccount();
+    try {
+      await deleteUser(firebaseUser);
+    } catch (error: any) {
+      if (error?.code !== 'auth/user-not-found') {
+        throw error;
+      }
+    }
+    clearStoredAuthTokens();
+  };
+
   const value = useMemo(() => ({
     currentUser,
     login,
@@ -231,6 +271,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
     logout,
     signInWithGoogle,
     changePassword,
+    deleteAccount,
     hasPasswordProvider,
     loading,
     authenticating

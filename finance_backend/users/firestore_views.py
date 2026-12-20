@@ -73,7 +73,7 @@ class FirestoreTransactionView(BaseFirestoreView):
             return Response({'success': True, 'data': transactions})
             
         except exceptions.PermissionDenied as e:
-            return Response({'success': False, 'error': f'Erişim hatası: {str(e)}'}, status=status.HTTP_403_FORBIDDEN)
+            return Response({'success': False, 'error': 'Bu işlem için yetkiniz yok.'}, status=status.HTTP_403_FORBIDDEN)
         except Exception as e:
             logger.error(f"İşlem getirilirken beklenmedik hata: {e}")
             return Response({'success': False, 'error': 'Sunucu hatası: İşlemler getirilemedi.'}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
@@ -110,7 +110,7 @@ class FirestoreTransactionView(BaseFirestoreView):
             )
             
         except exceptions.PermissionDenied as e:
-            return Response({'error': f'Erişim hatası: {str(e)}'}, status=status.HTTP_403_FORBIDDEN)
+            return Response({'error': 'Bu işlem için yetkiniz yok.'}, status=status.HTTP_403_FORBIDDEN)
         except Exception as e:
             logger.error(f"Yeni işlem oluşturulurken beklenmedik hata: {e}")
             return Response({'error': 'Sunucu hatası: İşlem oluşturulamadı.'}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
@@ -148,7 +148,7 @@ class FirestoreTransactionDetailView(BaseFirestoreView):
                 )
             
         except exceptions.PermissionDenied as e:
-            return Response({'error': f'Erişim hatası: {str(e)}'}, status=status.HTTP_403_FORBIDDEN)
+            return Response({'error': 'Bu işlem için yetkiniz yok.'}, status=status.HTTP_403_FORBIDDEN)
         except Exception as e:
             logger.error(f"İşlem güncellenirken beklenmedik hata: {e}")
             return Response({'error': 'Sunucu hatası: İşlem güncellenemedi.'}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
@@ -180,7 +180,7 @@ class FirestoreTransactionDetailView(BaseFirestoreView):
                 )
             
         except exceptions.PermissionDenied as e:
-            return Response({'error': f'Erişim hatası: {str(e)}'}, status=status.HTTP_403_FORBIDDEN)
+            return Response({'error': 'Bu işlem için yetkiniz yok.'}, status=status.HTTP_403_FORBIDDEN)
         except Exception as e:
             logger.error(f"İşlem silinirken beklenmedik hata: {e}")
             return Response({'error': 'Sunucu hatası: İşlem silinemedi.'}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
@@ -206,7 +206,7 @@ class FirestoreQuickTransactionView(BaseFirestoreView):
             return Response(quick_transactions)
             
         except exceptions.PermissionDenied as e:
-            return Response({'error': f'Erişim hatası: {str(e)}'}, status=status.HTTP_403_FORBIDDEN)
+            return Response({'error': 'Bu işlem için yetkiniz yok.'}, status=status.HTTP_403_FORBIDDEN)
         except Exception as e:
             logger.error(f"Hızlı işlemler getirilirken beklenmedik hata: {e}")
             return Response({'error': 'Sunucu hatası: Hızlı işlemler getirilemedi.'}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
@@ -241,7 +241,7 @@ class FirestoreQuickTransactionView(BaseFirestoreView):
             )
             
         except exceptions.PermissionDenied as e:
-            return Response({'error': f'Erişim hatası: {str(e)}'}, status=status.HTTP_403_FORBIDDEN)
+            return Response({'error': 'Bu işlem için yetkiniz yok.'}, status=status.HTTP_403_FORBIDDEN)
         except Exception as e:
             logger.error(f"Hızlı işlem oluşturulurken beklenmedik hata: {e}")
             return Response({'error': 'Sunucu hatası: Hızlı işlem oluşturulamadı.'}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
@@ -276,7 +276,7 @@ class FirestoreQuickTransactionDetailView(BaseFirestoreView):
                 )
             
         except exceptions.PermissionDenied as e:
-            return Response({'error': f'Erişim hatası: {str(e)}'}, status=status.HTTP_403_FORBIDDEN)
+            return Response({'error': 'Bu işlem için yetkiniz yok.'}, status=status.HTTP_403_FORBIDDEN)
         except Exception as e:
             logger.error(f"Hızlı işlem güncellenirken beklenmedik hata: {e}")
             return Response({'error': 'Sunucu hatası: Hızlı işlem güncellenemedi.'}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
@@ -307,7 +307,7 @@ class FirestoreQuickTransactionDetailView(BaseFirestoreView):
                 )
             
         except exceptions.PermissionDenied as e:
-            return Response({'error': f'Erişim hatası: {str(e)}'}, status=status.HTTP_403_FORBIDDEN)
+            return Response({'error': 'Bu işlem için yetkiniz yok.'}, status=status.HTTP_403_FORBIDDEN)
         except Exception as e:
             logger.error(f"Hızlı işlem silinirken beklenmedik hata: {e}")
             return Response({'error': 'Sunucu hatası: Hızlı işlem silinemedi.'}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
@@ -334,7 +334,7 @@ class FirestoreInvestmentView(BaseFirestoreView):
             return Response({'success': True, 'data': investments})
             
         except exceptions.PermissionDenied as e:
-            return Response({'success': False, 'error': f'Erişim hatası: {str(e)}'}, status=status.HTTP_403_FORBIDDEN)
+            return Response({'success': False, 'error': 'Bu işlem için yetkiniz yok.'}, status=status.HTTP_403_FORBIDDEN)
         except Exception as e:
             logger.error(f"Yatırımlar getirilirken beklenmedik hata: {e}")
             return Response({'success': False, 'error': 'Sunucu hatası: Yatırımlar getirilemedi.'}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
@@ -382,7 +382,7 @@ class FirestoreInvestmentView(BaseFirestoreView):
             )
             
         except exceptions.PermissionDenied as e:
-            return Response({'success': False, 'error': f'Erişim hatası: {str(e)}'}, status=status.HTTP_403_FORBIDDEN)
+            return Response({'success': False, 'error': 'Bu işlem için yetkiniz yok.'}, status=status.HTTP_403_FORBIDDEN)
         except Exception as e:
             logger.error(f"Yeni yatırım oluşturulurken beklenmedik hata: {e}")
             return Response({'success': False, 'error': 'Sunucu hatası: Yatırım oluşturulamadı.'}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
@@ -420,7 +420,7 @@ class FirestoreInvestmentDetailView(BaseFirestoreView):
                 )
             
         except exceptions.PermissionDenied as e:
-            return Response({'success': False, 'error': f'Erişim hatası: {str(e)}'}, status=status.HTTP_403_FORBIDDEN)
+            return Response({'success': False, 'error': 'Bu işlem için yetkiniz yok.'}, status=status.HTTP_403_FORBIDDEN)
         except Exception as e:
             logger.error(f"Yatırım güncellenirken beklenmedik hata: {e}")
             return Response({'success': False, 'error': 'Sunucu hatası: Yatırım güncellenemedi.'}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
@@ -451,7 +451,7 @@ class FirestoreInvestmentDetailView(BaseFirestoreView):
                 )
             
         except exceptions.PermissionDenied as e:
-            return Response({'success': False, 'error': f'Erişim hatası: {str(e)}'}, status=status.HTTP_403_FORBIDDEN)
+            return Response({'success': False, 'error': 'Bu işlem için yetkiniz yok.'}, status=status.HTTP_403_FORBIDDEN)
         except Exception as e:
             logger.error(f"Yatırım silinirken beklenmedik hata: {e}")
             return Response({'success': False, 'error': 'Sunucu hatası: Yatırım silinemedi.'}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
@@ -478,7 +478,7 @@ class FirestoreInvestmentTransactionView(BaseFirestoreView):
             return Response({'success': True, 'data': transactions})
             
         except exceptions.PermissionDenied as e:
-            return Response({'success': False, 'error': f'Erişim hatası: {str(e)}'}, status=status.HTTP_403_FORBIDDEN)
+            return Response({'success': False, 'error': 'Bu işlem için yetkiniz yok.'}, status=status.HTTP_403_FORBIDDEN)
         except Exception as e:
             logger.error(f"Yatırım işlemleri getirilirken beklenmedik hata: {e}")
             return Response({'success': False, 'error': 'Sunucu hatası: İşlemler getirilemedi.'}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
@@ -515,14 +515,10 @@ class FirestoreInvestmentTransactionView(BaseFirestoreView):
             
         except exceptions.PermissionDenied as e:
             logger.error(f"Yatırım işlemi eklenirken erişim hatası: {e}", exc_info=True)
-            return Response({'success': False, 'error': f'Erişim hatası: {str(e)}'}, status=status.HTTP_403_FORBIDDEN)
+            return Response({'success': False, 'error': 'Bu işlem için yetkiniz yok.'}, status=status.HTTP_403_FORBIDDEN)
         except Exception as e:
             logger.error(f"Yatırım işlemi eklenirken beklenmedik hata: {e}", exc_info=True)
-            error_msg = str(e)
-            # Firestore permission hatalarını daha açıklayıcı yap
-            if 'permission' in error_msg.lower() or 'insufficient' in error_msg.lower():
-                error_msg = f"Firestore izin hatası: {error_msg}. Lütfen Firebase Admin SDK yapılandırmasını kontrol edin."
-            return Response({'success': False, 'error': f'Sunucu hatası: {error_msg}'}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+            return Response({'success': False, 'error': 'Yatırım işlemi eklenemedi.'}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
 
 
 # --- 3. Yatırım İşlemi Detay View'i (/api/auth/investments/<investment_id>/transactions/<transaction_id>/) ---
@@ -551,7 +547,7 @@ class FirestoreInvestmentTransactionDetailView(BaseFirestoreView):
             )
             
         except exceptions.PermissionDenied as e:
-            return Response({'success': False, 'error': f'Erişim hatası: {str(e)}'}, status=status.HTTP_403_FORBIDDEN)
+            return Response({'success': False, 'error': 'Bu işlem için yetkiniz yok.'}, status=status.HTTP_403_FORBIDDEN)
         except Exception as e:
             logger.error(f"Yatırım işlemi güncellenirken beklenmedik hata: {e}", exc_info=True)
             return Response({'success': False, 'error': 'Sunucu hatası: İşlem güncellenemedi.'}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
@@ -577,7 +573,7 @@ class FirestoreInvestmentTransactionDetailView(BaseFirestoreView):
             )
             
         except exceptions.PermissionDenied as e:
-            return Response({'success': False, 'error': f'Erişim hatası: {str(e)}'}, status=status.HTTP_403_FORBIDDEN)
+            return Response({'success': False, 'error': 'Bu işlem için yetkiniz yok.'}, status=status.HTTP_403_FORBIDDEN)
         except Exception as e:
             logger.error(f"Yatırım işlemi silinirken beklenmedik hata: {e}", exc_info=True)
             return Response({'success': False, 'error': 'Sunucu hatası: İşlem silinemedi.'}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
@@ -618,7 +614,7 @@ class FirestoreSettingsView(BaseFirestoreView):
             return Response({'success': True, 'data': settings_data})
             
         except exceptions.PermissionDenied as e:
-            return Response({'success': False, 'error': f'Erişim hatası: {str(e)}'}, status=status.HTTP_403_FORBIDDEN)
+            return Response({'success': False, 'error': 'Bu işlem için yetkiniz yok.'}, status=status.HTTP_403_FORBIDDEN)
         except Exception as e:
             logger.error(f"Ayarlar getirilirken beklenmedik hata: {e}", exc_info=True)
             return Response({'success': False, 'error': 'Sunucu hatası: Ayarlar getirilemedi.'}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
@@ -646,7 +642,7 @@ class FirestoreSettingsView(BaseFirestoreView):
             )
             
         except exceptions.PermissionDenied as e:
-            return Response({'success': False, 'error': f'Erişim hatası: {str(e)}'}, status=status.HTTP_403_FORBIDDEN)
+            return Response({'success': False, 'error': 'Bu işlem için yetkiniz yok.'}, status=status.HTTP_403_FORBIDDEN)
         except Exception as e:
             logger.error(f"Ayarlar kaydedilirken beklenmedik hata: {e}", exc_info=True)
             return Response({'success': False, 'error': 'Sunucu hatası: Ayarlar kaydedilemedi.'}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
@@ -674,7 +670,7 @@ class FirestoreNotificationView(BaseFirestoreView):
             return Response({'success': True, 'data': notifications})
             
         except exceptions.PermissionDenied as e:
-            return Response({'success': False, 'error': f'Erişim hatası: {str(e)}'}, status=status.HTTP_403_FORBIDDEN)
+            return Response({'success': False, 'error': 'Bu işlem için yetkiniz yok.'}, status=status.HTTP_403_FORBIDDEN)
         except Exception as e:
             logger.error(f"Bildirimler getirilirken beklenmedik hata: {e}", exc_info=True)
             return Response({'success': False, 'error': 'Sunucu hatası: Bildirimler getirilemedi.'}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
@@ -718,7 +714,7 @@ class FirestoreNotificationView(BaseFirestoreView):
             )
             
         except exceptions.PermissionDenied as e:
-            return Response({'success': False, 'error': f'Erişim hatası: {str(e)}'}, status=status.HTTP_403_FORBIDDEN)
+            return Response({'success': False, 'error': 'Bu işlem için yetkiniz yok.'}, status=status.HTTP_403_FORBIDDEN)
         except Exception as e:
             logger.error(f"Bildirim oluşturulurken beklenmedik hata: {e}", exc_info=True)
             return Response({'success': False, 'error': 'Sunucu hatası: Bildirim oluşturulamadı.'}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
@@ -753,7 +749,7 @@ class FirestoreNotificationDetailView(BaseFirestoreView):
                 )
             
         except exceptions.PermissionDenied as e:
-            return Response({'success': False, 'error': f'Erişim hatası: {str(e)}'}, status=status.HTTP_403_FORBIDDEN)
+            return Response({'success': False, 'error': 'Bu işlem için yetkiniz yok.'}, status=status.HTTP_403_FORBIDDEN)
         except Exception as e:
             logger.error(f"Bildirim işaretlenirken beklenmedik hata: {e}", exc_info=True)
             return Response({'success': False, 'error': 'Sunucu hatası: Bildirim işaretlenemedi.'}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
@@ -785,7 +781,7 @@ class FirestoreNotificationDetailView(BaseFirestoreView):
                 )
             
         except exceptions.PermissionDenied as e:
-            return Response({'success': False, 'error': f'Erişim hatası: {str(e)}'}, status=status.HTTP_403_FORBIDDEN)
+            return Response({'success': False, 'error': 'Bu işlem için yetkiniz yok.'}, status=status.HTTP_403_FORBIDDEN)
         except Exception as e:
             logger.error(f"Bildirim silinirken beklenmedik hata: {e}", exc_info=True)
             return Response({'success': False, 'error': 'Sunucu hatası: Bildirim silinemedi.'}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
@@ -814,7 +810,7 @@ class FirestoreNotificationReadAllView(BaseFirestoreView):
             )
             
         except exceptions.PermissionDenied as e:
-            return Response({'success': False, 'error': f'Erişim hatası: {str(e)}'}, status=status.HTTP_403_FORBIDDEN)
+            return Response({'success': False, 'error': 'Bu işlem için yetkiniz yok.'}, status=status.HTTP_403_FORBIDDEN)
         except Exception as e:
             logger.error(f"Bildirimler işaretlenirken beklenmedik hata: {e}", exc_info=True)
             return Response({'success': False, 'error': 'Sunucu hatası: Bildirimler işaretlenemedi.'}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
@@ -843,7 +839,7 @@ class FirestoreNotificationDeleteReadView(BaseFirestoreView):
             )
             
         except exceptions.PermissionDenied as e:
-            return Response({'success': False, 'error': f'Erişim hatası: {str(e)}'}, status=status.HTTP_403_FORBIDDEN)
+            return Response({'success': False, 'error': 'Bu işlem için yetkiniz yok.'}, status=status.HTTP_403_FORBIDDEN)
         except Exception as e:
             logger.error(f"Okunmuş bildirimler silinirken beklenmedik hata: {e}", exc_info=True)
             return Response({'success': False, 'error': 'Sunucu hatası: Bildirimler silinemedi.'}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
@@ -881,7 +877,7 @@ class FirestoreEventView(BaseFirestoreView):
             return Response({'success': True, 'data': events})
             
         except exceptions.PermissionDenied as e:
-            return Response({'success': False, 'error': f'Erişim hatası: {str(e)}'}, status=status.HTTP_403_FORBIDDEN)
+            return Response({'success': False, 'error': 'Bu işlem için yetkiniz yok.'}, status=status.HTTP_403_FORBIDDEN)
         except Exception as e:
             logger.error(f"Etkinlikler getirilirken beklenmedik hata: {e}", exc_info=True)
             return Response({'success': False, 'error': 'Sunucu hatası: Etkinlikler getirilemedi.'}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
@@ -917,7 +913,7 @@ class FirestoreEventView(BaseFirestoreView):
             )
             
         except exceptions.PermissionDenied as e:
-            return Response({'success': False, 'error': f'Erişim hatası: {str(e)}'}, status=status.HTTP_403_FORBIDDEN)
+            return Response({'success': False, 'error': 'Bu işlem için yetkiniz yok.'}, status=status.HTTP_403_FORBIDDEN)
         except Exception as e:
             logger.error(f"Etkinlik oluşturulurken beklenmedik hata: {e}", exc_info=True)
             return Response({'success': False, 'error': 'Sunucu hatası: Etkinlik oluşturulamadı.'}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
@@ -956,7 +952,7 @@ class FirestoreEventDetailView(BaseFirestoreView):
                 )
             
         except exceptions.PermissionDenied as e:
-            return Response({'success': False, 'error': f'Erişim hatası: {str(e)}'}, status=status.HTTP_403_FORBIDDEN)
+            return Response({'success': False, 'error': 'Bu işlem için yetkiniz yok.'}, status=status.HTTP_403_FORBIDDEN)
         except Exception as e:
             logger.error(f"Etkinlik güncellenirken beklenmedik hata: {e}", exc_info=True)
             return Response({'success': False, 'error': 'Sunucu hatası: Etkinlik güncellenemedi.'}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
@@ -988,7 +984,7 @@ class FirestoreEventDetailView(BaseFirestoreView):
                 )
             
         except exceptions.PermissionDenied as e:
-            return Response({'success': False, 'error': f'Erişim hatası: {str(e)}'}, status=status.HTTP_403_FORBIDDEN)
+            return Response({'success': False, 'error': 'Bu işlem için yetkiniz yok.'}, status=status.HTTP_403_FORBIDDEN)
         except Exception as e:
             logger.error(f"Etkinlik silinirken beklenmedik hata: {e}", exc_info=True)
             return Response({'success': False, 'error': 'Sunucu hatası: Etkinlik silinemedi.'}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
@@ -1023,7 +1019,7 @@ class FirestorePreferenceView(BaseFirestoreView):
             return Response({'success': True, 'data': items})
         except exceptions.PermissionDenied as e:
             return Response(
-                {'success': False, 'error': f'Erişim hatası: {str(e)}'},
+                {'success': False, 'error': 'Bu işlem için yetkiniz yok.'},
                 status=status.HTTP_403_FORBIDDEN,
             )
         except ValueError as e:
@@ -1062,7 +1058,7 @@ class FirestorePreferenceView(BaseFirestoreView):
             )
         except exceptions.PermissionDenied as e:
             return Response(
-                {'success': False, 'error': f'Erişim hatası: {str(e)}'},
+                {'success': False, 'error': 'Bu işlem için yetkiniz yok.'},
                 status=status.HTTP_403_FORBIDDEN,
             )
         except ValueError as e:
@@ -1265,7 +1261,7 @@ class AIChatView(BaseFirestoreView):
             )
         except exceptions.PermissionDenied as e:
             return Response(
-                {'success': False, 'error': f'Erişim hatası: {str(e)}'},
+                {'success': False, 'error': 'Bu işlem için yetkiniz yok.'},
                 status=status.HTTP_403_FORBIDDEN,
             )
         except Exception as e:
@@ -1290,7 +1286,7 @@ class FirestoreDebtView(BaseFirestoreView):
             debts = _run_async(firestore_service.get_user_debts(firebase_uid, filters))
             return Response({'success': True, 'data': debts})
         except exceptions.PermissionDenied as e:
-            return Response({'success': False, 'error': str(e)}, status=status.HTTP_403_FORBIDDEN)
+            return Response({'success': False, 'error': 'Bu işlem için yetkiniz yok.'}, status=status.HTTP_403_FORBIDDEN)
         except Exception as e:
             logger.error(f"Debts list error: {e}", exc_info=True)
             return Response({'success': False, 'error': 'Borçlar getirilemedi.'}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
@@ -1303,7 +1299,7 @@ class FirestoreDebtView(BaseFirestoreView):
         except ValueError as e:
             return Response({'error': str(e)}, status=status.HTTP_400_BAD_REQUEST)
         except exceptions.PermissionDenied as e:
-            return Response({'error': str(e)}, status=status.HTTP_403_FORBIDDEN)
+            return Response({'error': 'Bu işlem için yetkiniz yok.'}, status=status.HTTP_403_FORBIDDEN)
         except Exception as e:
             logger.error(f"Debt create error: {e}", exc_info=True)
             return Response({'error': 'Borç oluşturulamadı.'}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
@@ -1320,7 +1316,7 @@ class FirestoreDebtDetailView(BaseFirestoreView):
                 return Response({'error': 'Borç bulunamadı'}, status=status.HTTP_404_NOT_FOUND)
             return Response({'success': True, 'data': debt})
         except exceptions.PermissionDenied as e:
-            return Response({'error': str(e)}, status=status.HTTP_403_FORBIDDEN)
+            return Response({'error': 'Bu işlem için yetkiniz yok.'}, status=status.HTTP_403_FORBIDDEN)
         except Exception as e:
             logger.error(f"Debt get error: {e}", exc_info=True)
             return Response({'error': 'Borç getirilemedi.'}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
@@ -1335,7 +1331,7 @@ class FirestoreDebtDetailView(BaseFirestoreView):
         except ValueError as e:
             return Response({'error': str(e)}, status=status.HTTP_400_BAD_REQUEST)
         except exceptions.PermissionDenied as e:
-            return Response({'error': str(e)}, status=status.HTTP_403_FORBIDDEN)
+            return Response({'error': 'Bu işlem için yetkiniz yok.'}, status=status.HTTP_403_FORBIDDEN)
         except Exception as e:
             logger.error(f"Debt update error: {e}", exc_info=True)
             return Response({'error': 'Borç güncellenemedi.'}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
@@ -1348,7 +1344,7 @@ class FirestoreDebtDetailView(BaseFirestoreView):
                 return Response({'error': 'Borç bulunamadı'}, status=status.HTTP_404_NOT_FOUND)
             return Response({'message': 'Borç silindi'})
         except exceptions.PermissionDenied as e:
-            return Response({'error': str(e)}, status=status.HTTP_403_FORBIDDEN)
+            return Response({'error': 'Bu işlem için yetkiniz yok.'}, status=status.HTTP_403_FORBIDDEN)
         except Exception as e:
             logger.error(f"Debt delete error: {e}", exc_info=True)
             return Response({'error': 'Borç silinemedi.'}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
@@ -1366,7 +1362,7 @@ class FirestoreDebtScheduleView(BaseFirestoreView):
             schedule = _run_async(firestore_service.get_debt_schedule(firebase_uid, debt_id))
             return Response({'success': True, 'data': schedule})
         except exceptions.PermissionDenied as e:
-            return Response({'error': str(e)}, status=status.HTTP_403_FORBIDDEN)
+            return Response({'error': 'Bu işlem için yetkiniz yok.'}, status=status.HTTP_403_FORBIDDEN)
         except Exception as e:
             logger.error(f"Debt schedule error: {e}", exc_info=True)
             return Response({'error': 'Plan getirilemedi.'}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
@@ -1385,7 +1381,7 @@ class FirestoreDebtPaymentView(BaseFirestoreView):
         except ValueError as e:
             return Response({'error': str(e)}, status=status.HTTP_400_BAD_REQUEST)
         except exceptions.PermissionDenied as e:
-            return Response({'error': str(e)}, status=status.HTTP_403_FORBIDDEN)
+            return Response({'error': 'Bu işlem için yetkiniz yok.'}, status=status.HTTP_403_FORBIDDEN)
         except Exception as e:
             logger.error(f"Debt payment error: {e}", exc_info=True)
             return Response({'error': 'Ödeme kaydedilemedi.'}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
@@ -1404,7 +1400,7 @@ class FirestoreDebtChargeView(BaseFirestoreView):
         except ValueError as e:
             return Response({'error': str(e)}, status=status.HTTP_400_BAD_REQUEST)
         except exceptions.PermissionDenied as e:
-            return Response({'error': str(e)}, status=status.HTTP_403_FORBIDDEN)
+            return Response({'error': 'Bu işlem için yetkiniz yok.'}, status=status.HTTP_403_FORBIDDEN)
         except Exception as e:
             logger.error(f"Debt charge error: {e}", exc_info=True)
             return Response({'error': 'Harcama kaydedilemedi.'}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
@@ -1423,7 +1419,7 @@ class FirestoreDebtChargeRealignView(BaseFirestoreView):
         except ValueError as e:
             return Response({'error': str(e)}, status=status.HTTP_400_BAD_REQUEST)
         except exceptions.PermissionDenied as e:
-            return Response({'error': str(e)}, status=status.HTTP_403_FORBIDDEN)
+            return Response({'error': 'Bu işlem için yetkiniz yok.'}, status=status.HTTP_403_FORBIDDEN)
         except Exception as e:
             logger.error(f"Debt charge realign error: {e}", exc_info=True)
             return Response({'error': 'Taksit tarihleri hizalanamadı.'}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
@@ -1444,7 +1440,7 @@ class FirestoreDebtChargeDetailView(BaseFirestoreView):
         except ValueError as e:
             return Response({'error': str(e)}, status=status.HTTP_400_BAD_REQUEST)
         except exceptions.PermissionDenied as e:
-            return Response({'error': str(e)}, status=status.HTTP_403_FORBIDDEN)
+            return Response({'error': 'Bu işlem için yetkiniz yok.'}, status=status.HTTP_403_FORBIDDEN)
         except Exception as e:
             logger.error(f"Debt charge update error: {e}", exc_info=True)
             return Response({'error': 'Harcama güncellenemedi.'}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
@@ -1459,7 +1455,7 @@ class FirestoreDebtChargeDetailView(BaseFirestoreView):
         except ValueError as e:
             return Response({'error': str(e)}, status=status.HTTP_400_BAD_REQUEST)
         except exceptions.PermissionDenied as e:
-            return Response({'error': str(e)}, status=status.HTTP_403_FORBIDDEN)
+            return Response({'error': 'Bu işlem için yetkiniz yok.'}, status=status.HTTP_403_FORBIDDEN)
         except Exception as e:
             logger.error(f"Debt charge delete error: {e}", exc_info=True)
             return Response({'error': 'Harcama silinemedi.'}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
@@ -1478,7 +1474,7 @@ class FirestoreDebtScheduleItemView(BaseFirestoreView):
         except ValueError as e:
             return Response({'error': str(e)}, status=status.HTTP_400_BAD_REQUEST)
         except exceptions.PermissionDenied as e:
-            return Response({'error': str(e)}, status=status.HTTP_403_FORBIDDEN)
+            return Response({'error': 'Bu işlem için yetkiniz yok.'}, status=status.HTTP_403_FORBIDDEN)
         except Exception as e:
             logger.error(f"Schedule item delete error: {e}", exc_info=True)
             return Response({'error': 'Plan satırı silinemedi.'}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
@@ -1498,7 +1494,7 @@ class FirestoreDebtStatementSummaryView(BaseFirestoreView):
         except ValueError as e:
             return Response({'error': str(e)}, status=status.HTTP_400_BAD_REQUEST)
         except exceptions.PermissionDenied as e:
-            return Response({'error': str(e)}, status=status.HTTP_403_FORBIDDEN)
+            return Response({'error': 'Bu işlem için yetkiniz yok.'}, status=status.HTTP_403_FORBIDDEN)
         except Exception as e:
             logger.error(f"Debt statement summary error: {e}", exc_info=True)
             return Response({'error': 'Özet getirilemedi.'}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
@@ -1568,12 +1564,12 @@ class AccountDeleteView(BaseFirestoreView):
             )
         except exceptions.AuthenticationFailed as e:
             return Response(
-                {'success': False, 'error': str(e)},
+                {'success': False, 'error': 'Oturum doğrulanamadı.'},
                 status=status.HTTP_401_UNAUTHORIZED,
             )
-        except exceptions.PermissionDenied as e:
+        except exceptions.PermissionDenied:
             return Response(
-                {'success': False, 'error': str(e)},
+                {'success': False, 'error': 'Bu işlem için yetkiniz yok.'},
                 status=status.HTTP_403_FORBIDDEN,
             )
         except Exception:

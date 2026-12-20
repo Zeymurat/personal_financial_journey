@@ -55,6 +55,13 @@
     "description": "Daten verwalten",
     "export": "Daten exportieren",
     "backup": "Konto sichern",
-    "deleteAccount": "Konto löschen"
+    "deleteAccount": "Konto löschen",
+    "deleteHint": "Ihr Konto und Ihre Finanzdaten werden dauerhaft gelöscht.",
+    "deletePassword": "Ihr Passwort",
+    "deleteGoogleHint": "Google fordert eine erneute Bestätigung.",
+    "deleteConfirm": "Endgültig löschen",
+    "deleting": "Wird gelöscht…",
+    "deleteDone": "Konto gelöscht",
+    "deleteFailed": "Konto konnte nicht gelöscht werden"
   }
 }

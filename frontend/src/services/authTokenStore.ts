@@ -14,15 +14,17 @@ const ACCESS_TOKEN_KEY = 'access_token';
 const LEGACY_REFRESH_TOKEN_KEY = 'refreshToken';
 
 export function getStoredAccessToken(): string | null {
-  return localStorage.getItem(ACCESS_TOKEN_KEY);
+  return sessionStorage.getItem(ACCESS_TOKEN_KEY);
 }
 
 export function setStoredAccessToken(token: string): void {
-  localStorage.setItem(ACCESS_TOKEN_KEY, token);
+  sessionStorage.setItem(ACCESS_TOKEN_KEY, token);
+  localStorage.removeItem(ACCESS_TOKEN_KEY);
 }
 
-/** O(1) — sabit sayıda localStorage işlemi */
+/** O(1) — sabit sayıda storage işlemi */
 export function clearStoredAuthTokens(): void {
+  sessionStorage.removeItem(ACCESS_TOKEN_KEY);
   localStorage.removeItem(ACCESS_TOKEN_KEY);
   localStorage.removeItem(LEGACY_REFRESH_TOKEN_KEY);
 }

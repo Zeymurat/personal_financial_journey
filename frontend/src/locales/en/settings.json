@@ -55,6 +55,13 @@
     "description": "Manage your data",
     "export": "Export my data",
     "backup": "Back up account",
-    "deleteAccount": "Delete account"
+    "deleteAccount": "Delete account",
+    "deleteHint": "Your account and finance records will be permanently deleted. This cannot be undone.",
+    "deletePassword": "Your password",
+    "deleteGoogleHint": "Google will ask you to confirm your identity.",
+    "deleteConfirm": "Delete permanently",
+    "deleting": "Deleting…",
+    "deleteDone": "Account deleted",
+    "deleteFailed": "Could not delete the account"
   }
 }

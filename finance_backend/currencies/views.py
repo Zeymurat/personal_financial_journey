@@ -985,20 +985,16 @@ class GetMainDataView(AuthenticatedCurrencyView):
                     logger.error(f"💱 Döviz: {file_error_msg}", exc_info=True)
                 
                 # Hem API hem de local dosya başarısız oldu
-                error_message = "Finans API servisinden veri alınamadı"
-                if api_error:
-                    error_message += f" (API hatası: {api_error})"
-                if file_error_msg:
-                    error_message += f" | {file_error_msg}"
-                
-                logger.error(f"💱 Döviz: 503 hatası - {error_message}")
+                logger.error(
+                    "💱 Döviz: 503 hatası api=%s file=%s",
+                    api_error,
+                    file_error_msg,
+                )
                 return Response(
                     {
                         "success": False,
-                        "error": error_message,
+                        "error": "Finans API servisinden veri alınamadı",
                         "message": "Finans API'sine erişilemedi ve local cache'den de veri okunamadı. Lütfen daha sonra tekrar deneyin.",
-                        "api_error": api_error if api_error else None,
-                        "file_error": file_error_msg if file_error_msg else None
                     },
                     status=status.HTTP_503_SERVICE_UNAVAILABLE
                 )
@@ -1066,7 +1062,7 @@ class GetMainDataView(AuthenticatedCurrencyView):
             logger.error(f"GetMainDataView hatası: {e}", exc_info=True)
             response_data = {
                 "error": "Sunucu hatası",
-                "message": str(e)
+                "message": "İşlem tamamlanamadı."
             }
             return Response(response_data, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
 
@@ -1330,7 +1326,7 @@ class BorsaDataView(AuthenticatedCurrencyView):
             return Response(
                 {
                     "error": "Sunucu hatası",
-                    "message": str(e)
+                    "message": "İşlem tamamlanamadı."
                 },
                 status=status.HTTP_500_INTERNAL_SERVER_ERROR
             )
@@ -1568,7 +1564,7 @@ class BorsaDataListView(AuthenticatedCurrencyView):
             return Response(
                 {
                     "error": "Sunucu hatası",
-                    "message": str(e)
+                    "message": "İşlem tamamlanamadı."
                 },
                 status=status.HTTP_500_INTERNAL_SERVER_ERROR
             )
@@ -1667,7 +1663,7 @@ class FundsListView(AuthenticatedCurrencyView):
                 {
                     "success": False,
                     "error": "Sunucu hatası",
-                    "message": str(e)
+                    "message": "İşlem tamamlanamadı."
                 },
                 status=status.HTTP_500_INTERNAL_SERVER_ERROR
             )
@@ -1815,7 +1811,7 @@ class FundDetailView(AuthenticatedCurrencyView):
                             {
                                 "success": False,
                                 "error": "API'ye erişilemedi",
-                                "message": str(e)
+                                "message": "İşlem tamamlanamadı."
                             },
                             status=status.HTTP_503_SERVICE_UNAVAILABLE
                         )
@@ -1840,7 +1836,7 @@ class FundDetailView(AuthenticatedCurrencyView):
                 {
                     "success": False,
                     "error": "Sunucu hatası",
-                    "message": str(e)
+                    "message": "İşlem tamamlanamadı."
                 },
                 status=status.HTTP_500_INTERNAL_SERVER_ERROR
             )
@@ -2114,7 +2110,7 @@ class FundPriceCheckView(AuthenticatedCurrencyView):
                 {
                     "success": False,
                     "error": "Sunucu hatası",
-                    "message": str(e)
+                    "message": "İşlem tamamlanamadı."
                 },
                 status=status.HTTP_500_INTERNAL_SERVER_ERROR
             )
@@ -2156,7 +2152,7 @@ class FundQuotaView(AuthenticatedCurrencyView):
                 {
                     "success": False,
                     "error": "Sunucu hatası",
-                    "message": str(e)
+                    "message": "İşlem tamamlanamadı."
                 },
                 status=status.HTTP_500_INTERNAL_SERVER_ERROR
             )
